@@ -39,6 +39,44 @@ print(summary(t1-t2))
 #      Min.    1st Qu.     Median       Mean    3rd Qu.       Max. 
 # -1.000e-11 -2.274e-13  0.000e+00  4.039e-13  2.274e-13  3.934e-11 
 ```
+#### Example 3
+
+```R
+univariate_ts<-function(s){
+  return (ts(frequency = frequency(s), start=start(s), data=as.numeric(s)))
+}
+
+# original stl
+s<-rjd3toolkit::retail$BookStores
+r1<-stl(univariate_ts(s), s.window = 11, t.window=23, l.window=13, inner=2, outer=10)
+t1<-r1$time.series[,'trend']
+
+# default jumps
+sjump=ceiling(.1*11)-1
+tjump=ceiling(.1*23)-1
+ljump=ceiling(.1*13)-1
+
+# jd3 stl
+r2<-rjd3stl::stlplus(s, 12, multiplicative = FALSE, swindow=11, twindow = 23, lwindow = 13, tjump = tjump, sjump = sjump, ljump=ljump, ninnerloop = 2, nouterloop = 10, legacy = FALSE)
+t2<-r2$decomposition[,'t']
+
+print(length(s))
+
+# comparison
+print(summary(t1-t2))
+
+# jd3 stl
+r3<-rjd3stl::stlplus(s, 12, multiplicative = FALSE, swindow=11, twindow = 23, lwindow = 13, tjump = tjump, sjump = sjump, ljump=ljump, ninnerloop = 2, nouterloop = 10, legacy = TRUE)
+t3<-r3$decomposition[,'t']
+
+# comparison
+print(summary(t1-t3))
+
+# output
+#      Min.    1st Qu.     Median       Mean    3rd Qu.       Max. 
+#   -0.25663   -0.02618   0.03029    0.05054    0.07625    0.46717  
+#  -3.638e-12 -2.274e-13  0.000e+00  2.159e-13  4.547e-13  1.114e-11
+```
 
 #### Main differences
 
