@@ -42,13 +42,9 @@ print(summary(t1-t2))
 #### Example 3
 
 ```R
-univariate_ts<-function(s){
-  return (ts(frequency = frequency(s), start=start(s), data=as.numeric(s)))
-}
-
 # original stl
 s<-rjd3toolkit::retail$BookStores
-r1<-stl(univariate_ts(s), s.window = 11, t.window=23, l.window=13, inner=2, outer=10)
+r1<-stl(s, s.window = 11, t.window=23, l.window=13, inner=2, outer=10)
 t1<-r1$time.series[,'trend']
 
 # default jumps
